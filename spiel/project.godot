@@ -1,0 +1,32 @@
+config_version=5
+[application]
+config/name="Diskgolf"
+config/version="0.2.0"
+run/main_scene="res://spiel.tscn"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.059, 0.129, 0.11, 1)
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/dpi/allow_hidpi=true
+[shader_globals]
+wind_staerke={
+"type": "float",
+"value": 1.0
+}
+wind_richtung={
+"type": "vec2",
+"value": Vector2(1, 0)
+}
+[rendering]
+renderer/rendering_method="forward_plus"
+rendering_device/driver.windows="vulkan"
+textures/default_filters/anisotropic_filtering_level=4
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+environment/ssao/quality=2
+reflections/reflection_atlas/reflection_size=512
+reflections/reflection_atlas/reflection_count=2
+anti_aliasing/quality/msaa_3d=2
