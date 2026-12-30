@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="24" role="img" aria-label="Stand: Vorabversion">
+  <clipPath id="r"><rect width="136" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#r)"><rect width="44" height="24" fill="#0f211c"/><rect x="44" width="92" height="24" fill="#c2471f"/></g>
+  <g fill="#fff" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" text-anchor="middle">
+    <text x="22" y="16">Stand</text><text x="90" y="16" font-weight="600">Vorabversion</text>
+  </g>
+</svg>
