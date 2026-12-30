@@ -6,6 +6,8 @@ Eine Disc-Golf-Simulation für Windows, entwickelt mit [Godot 4.8](https://godot
 
 ![Abschlag mit mehreren Teilnehmern](bilder/abschlag.jpg)
 
+Weitere Bilder in Full HD: [Wald](bilder/wald.jpg), [Korb](bilder/korb.jpg), [Zielen](bilder/zielen.jpg), [Flug](bilder/flug.jpg), [Einstellungen](bilder/einstellungen.jpg)
+
 ## Herunterladen
 
 Die fertige Windows-Datei liegt unter [Releases](../../releases). ZIP entpacken und `Diskgolf.exe` starten. Die Datei ist nicht signiert, deshalb warnt Windows beim ersten Start. Nötig ist ein 64-Bit-Windows mit einer Grafikkarte, die Vulkan unterstützt.
