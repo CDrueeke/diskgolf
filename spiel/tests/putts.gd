@@ -1,19 +1,72 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 CDrueeke
 extends SceneTree
-## Trefferquote beim Putten mit der Streuung der Einstellung "Realistisch", gezielt auf die beste Kraft und Hoehe.
-func _init()->void:
- var w := Welt.new(); root.add_child(w); w.baue(); var K := w.korb_pos; seed(3)
- for links in [false,true]:
-  for m in [3.0,5.0,8.0,11.0]:
-   var L := Vector3(K.x+m*.2,0,K.z+m*.98); L.y=w.boden(L.x,L.z); var r0 := atan2(K.x-L.x,L.z-K.z); var dr := 1.0 if links else -1.0
-   var ab := func(r:float)->Vector3: return L+Vector3(cos(r)*.28*(-1 if links else 1),1.18,sin(r)*.28*(-1 if links else 1))+Vector3(sin(r),0,-cos(r))*.5
-   var gut := []
-   for k in range(4,20): for h in range(0,10): for q in range(-6,7):
-    var r := r0+q*.015; if Flug.rechne(w,ab.call(r),2,Flug.tempo(2,k/20.0,true),r,h*.05,0,Vector3.ZERO,0.0,0.0,dr).ende=="korb": gut.append(Vector3(k,h,q))
-   # Ziel mit den meisten Treffern in der Nachbarschaft
-   var best := Vector3.ZERO; var zahl := -1
-   for a in gut: var n := gut.filter(func(b): return absf(a.x-b.x)<=1 and absf(a.y-b.y)<=1 and absf(a.z-b.z)<=2).size(); if n>zahl: zahl=n; best=a
-   var rein := 0; var k0 := best.x/20
-   for i in 100:
-    var r := r0+best.z*.015+randfn(0,.008+.018*k0); if Flug.rechne(w,ab.call(r),2,Flug.tempo(2,k0,true)*(1+randfn(0,.015)),r,best.y*.05+randfn(0,.005+.010*k0),randfn(0,.03),Vector3.ZERO,0.0,randfn(0,.012),dr).ende=="korb": rein+=1
-   print("links " if links else "rechts ",m," m: ",rein," % bei Kraft ",k0," Winkel ",best.y*.05," Versatz ",best.z*.015)
- quit()
+## Misst die Trefferquote beim Putten mit der Streuung der Vorschau "Realistisch".
+## Gezielt wird auf die Mitte des größten Bereichs, in dem Würfe treffen.
+## Aufruf: godot --headless --path . --script tests/putts.gd [-- links]
+## Ohne Angabe wird mit rechts geworfen.
+
+const VERSUCHE := 100
+const KRAFTSTUFEN := 20.0
+const HOEHENSTUFE := .05
+const RICHTUNGSSTUFE := .015
+
+var _gelaende: Gelaende
+
+
+func _init() -> void:
+	var welt := Welt.new()
+	root.add_child(welt)
+	welt.baue()
+	_gelaende = welt.gelaende
+	seed(3)
+	for meter in [3.0, 5.0, 8.0, 11.0]:
+		_miss(meter, "links" in OS.get_cmdline_user_args())
+	quit()
+
+
+func _miss(meter: float, links: bool) -> void:
+	var korb := _gelaende.korb
+	var lage := _gelaende.bodenpunkt(korb.x + meter * .2, korb.z + meter * .98)
+	var hand := Wurfhand.new()
+	hand.linkshaender = links
+	hand.ziele_auf(korb, lage, true)
+	var geradeaus := hand.richtung
+	var ziel := _bestes_ziel(hand, lage)
+	hand.kraft = ziel.x / KRAFTSTUFEN
+	hand.hoehe = ziel.y * HOEHENSTUFE
+	hand.richtung = geradeaus + ziel.z * RICHTUNGSSTUFE
+	var treffer := 0
+	for i in VERSUCHE:
+		var wurf := hand.wurf(lage, Vector3.ZERO, true, hand.kraft)
+		hand.verwackle(wurf, 1)
+		if Flug.rechne(_gelaende, wurf).ende == Flugbahn.Ende.KORB:
+			treffer += 1
+	var angaben := ["links" if links else "rechts", meter, treffer, VERSUCHE, hand.kraft]
+	print("%s, %d m: %d von %d bei Kraft %.2f" % angaben)
+
+
+## Treffer mit den meisten Treffern in der Nachbarschaft, in Stufen: Kraft, Höhe, Richtung.
+func _bestes_ziel(hand: Wurfhand, lage: Vector3) -> Vector3i:
+	var geradeaus := hand.richtung
+	var treffer := {}
+	for kraft in range(4, 20):
+		for hoehe in range(0, 10):
+			for seite in range(-6, 7):
+				hand.hoehe = hoehe * HOEHENSTUFE
+				hand.richtung = geradeaus + seite * RICHTUNGSSTUFE
+				var wurf := hand.wurf(lage, Vector3.ZERO, true, kraft / KRAFTSTUFEN)
+				if Flug.rechne(_gelaende, wurf).ende == Flugbahn.Ende.KORB:
+					treffer[Vector3i(kraft, hoehe, seite)] = true
+	var bestes := Vector3i.ZERO
+	var meiste := 0
+	for a in treffer:
+		var nachbarn := 0
+		for kraft in range(-1, 2):
+			for hoehe in range(-1, 2):
+				for seite in range(-2, 3):
+					nachbarn += int(treffer.has(a + Vector3i(kraft, hoehe, seite)))
+		if nachbarn > meiste:
+			meiste = nachbarn
+			bestes = a
+	return bestes

@@ -1,7 +1,7 @@
 config_version=5
 [application]
 config/name="Diskgolf"
-config/version="0.2.0"
+config/version="0.2.1"
 run/main_scene="res://spiel.tscn"
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0.059, 0.129, 0.11, 1)
@@ -19,6 +19,18 @@ wind_staerke={
 wind_richtung={
 "type": "vec2",
 "value": Vector2(1, 0)
+}
+sicht_radius={
+"type": "float",
+"value": 0.0
+}
+sicht_ziel={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+sicht_breite={
+"type": "float",
+"value": 0.0
 }
 [rendering]
 renderer/rendering_method="forward_plus"

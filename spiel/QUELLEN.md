@@ -15,5 +15,6 @@ Alle Scans stammen von [Poly Haven](https://polyhaven.com) und stehen unter CC0 
 | Moosfelsen, Totholz | `rock_moss_set_01`, `rock_moss_set_02`, `tree_stump_01`, `dead_tree_trunk` |
 | Himmel | `kloofendal_48d_partly_cloudy_puresky` |
 
-Aufbereitung: `quellen/aufbereiten.py` (Texturen, Äste), `quellen/himmel.py` (Himmel auf die Sonne ausrichten), `quellen/modelle.gd` (Modelle mit Detailstufen). Die Rohdaten liegen nicht im Repository.
-Baumgerüste, Gelände, Wasser, Korb und Scheiben entstehen im Code. `ground`, `water_n`, `sign` und `disc0` bis `disc2` kommen aus `quellen/flaechen.py`.
+Die Skripte in `werkzeuge/` bereiten die Scans auf, siehe [CONTRIBUTING.md](../CONTRIBUTING.md). Die Rohdaten liegen nicht im Repository.
+
+Alles Übrige ist selbst erzeugt: Baumgerüste, Gelände, Wasser, Korb und Scheiben entstehen im Code, `ground`, `water_n`, `sign` und `disc0` bis `disc2` in `werkzeuge/flaechen.py`, die Geräusche in `werkzeuge/toene.py`.

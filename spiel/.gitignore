@@ -4,4 +4,3 @@ build/
 *.wav.import
 *.ttf.import
 __pycache__/
-quellen/tex/
